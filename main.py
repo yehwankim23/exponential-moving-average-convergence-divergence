@@ -132,7 +132,7 @@ def main():
                     diff = (sma5 - sma15).iloc[-1]
 
                     # if oscillator <= 0:
-                     if diff <= 0
+                    if diff <= 0
                         btc = upbit.get_balance("BTC")
 
                         if btc > 0:
