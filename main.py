@@ -127,8 +127,8 @@ def main():
                 if check_btc:
                     # oscillator = get_oscillator()
                     prices = get_prices(20)
-                    sma15 = get_sma(15)
-                    sma5 = get_sma(5)
+                    sma15 = get_sma(prices, 15)
+                    sma5 = get_sma(prices, 5)
                     diff = (sma5 - sma15).iloc[-1]
 
                     # if oscillator <= 0:
