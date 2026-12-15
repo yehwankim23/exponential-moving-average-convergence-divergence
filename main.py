@@ -76,6 +76,12 @@ def get_ema(values, span):
     ewm = series.ewm(span=span, adjust=False)
     ema = ewm.mean()
     return ema
+    
+    
+def get_sma(values, window):
+    series = pandas.Series(values)
+    sma = series.rolling(window=window).mean()
+    return sma
 
 
 def get_oscillator():
@@ -119,9 +125,14 @@ def main():
 
             if now.minute < 30:
                 if check_btc:
-                    oscillator = get_oscillator()
+                    # oscillator = get_oscillator()
+                    prices = get_prices(20)
+                    sma15 = get_sma(15)
+                    sma5 = get_sma(5)
+                    diff = (sma5 - sma15).iloc[-1]
 
-                    if oscillator <= 0:
+                    # if oscillator <= 0:
+                     if diff <= 0
                         btc = upbit.get_balance("BTC")
 
                         if btc > 0:
