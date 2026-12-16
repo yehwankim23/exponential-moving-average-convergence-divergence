@@ -96,7 +96,7 @@ def get_sma(values, window):
     
     
 def get_difference():
-    prices = get_prices()
+    prices = get_prices(200)
     sma_5 = get_sma(prices, 5)
     sma_15 = get_sma(prices, 15)
     difference = (sma_5 - sma_15).iloc[-1]
