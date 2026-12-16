@@ -76,12 +76,6 @@ def get_ema(values, span):
     ewm = series.ewm(span=span, adjust=False)
     ema = ewm.mean()
     return ema
-    
-    
-def get_sma(values, window):
-    series = pandas.Series(values)
-    sma = series.rolling(window=window).mean()
-    return sma
 
 
 def get_oscillator():
@@ -92,6 +86,21 @@ def get_oscillator():
     signal = get_ema(macd, 9)
     oscillator = macd.iloc[-1] - signal.iloc[-1]
     return oscillator
+    
+    
+def get_sma(values, window):
+    series = pandas.Series(values)
+    rw = series.rolling(window=window)
+    sma = rw.mean()
+    return sma
+    
+    
+def get_difference():
+    prices = get_prices()
+    sma_5 = get_sma(prices, 5)
+    sma_15 = get_sma(prices, 15)
+    difference = (sma_5 - sma_15).iloc[-1]
+    return difference
 
 
 def main():
@@ -126,13 +135,10 @@ def main():
             if now.minute < 30:
                 if check_btc:
                     # oscillator = get_oscillator()
-                    prices = get_prices(20)
-                    sma15 = get_sma(prices, 15)
-                    sma5 = get_sma(prices, 5)
-                    diff = (sma5 - sma15).iloc[-1]
+                    difference = get_difference()
 
                     # if oscillator <= 0:
-                    if diff <= 0:
+                    if difference <= 0:
                         btc = upbit.get_balance("BTC")
 
                         if btc > 0:
@@ -149,8 +155,11 @@ def main():
 
             if now.hour % 8 == 0:
                 if check_running:
-                    oscillator = get_oscillator()
-                    send(f"Program running ({"{:,}".format(int(oscillator))})")
+                    # oscillator = get_oscillator()
+                    # send(f"Program running ({"{:,}".format(int(oscillator))})")
+                    
+                    difference = get_difference()
+                    send(f"Program running ({"{:,}".format(difference)})")
 
                     check_running = False
             else:
