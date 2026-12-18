@@ -159,7 +159,7 @@ def main():
                     # send(f"Program running ({"{:,}".format(int(oscillator))})")
                     
                     difference = get_difference()
-                    send(f"Program running ({"{:,}".format(difference)})")
+                    send(f"Program running ({"{:,}".format(int(difference))})")
 
                     check_running = False
             else:
